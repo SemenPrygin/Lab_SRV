@@ -1,0 +1,9 @@
+1.1 Safe reproduction before out-of-bounds:
+4
+3
+2
+1
+0
+After unsigned decrement: i=4294967295; i>=0 is always true
+Original next access is undefined behavior; it is not executed.
+Correct reverse loop: 43210

@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.20)
+project(Lab1 LANGUAGES CXX)
+find_package(Threads REQUIRED)
+add_executable(lab1 main.cpp factorial.cpp)
+target_compile_features(lab1 PRIVATE cxx_std_17)
+target_link_libraries(lab1 PRIVATE Threads::Threads)
+# Separate translation unit and disabled LTO keep every factorial call measurable.
+set_property(TARGET lab1 PROPERTY INTERPROCEDURAL_OPTIMIZATION FALSE)
+if(MSVC)
+  target_compile_options(lab1 PRIVATE /W4 /utf-8)
+endif()

@@ -1,0 +1,18 @@
+RUN 1 (Debug)
+Three threads, no output mutex
+sizeof(long double)=8
+t3t2t1: : 0.045168288981; iterations=451682890.044792280982; iterations=44792281: ; wall=1.0000000000000.045272491981; iterations=45272492 s; wall=1.000002100000
+ s; wall=
+1.000000000000 s
+RUN 2 (Debug)
+Three threads, no output mutex
+sizeof(long double)=8
+t1: 0.045142163981; iterations=45142164; wall=1.000000000000 s
+t3: 0.044930656982; iterations=44930657; wall=1.000000000000 s
+t2: 0.044996095981; iterations=44996096; wall=1.000000000000 s
+RUN 3 (Debug)
+Three threads, no output mutex
+sizeof(long double)=8
+t1t2: t30.043923156982; iterations=43923157: ; wall=1.0000000000000.043909105982; iterations=43909106 s; wall=1.000000000000 s: 0.044390393982
+; iterations=
+44390394; wall=1.000000000000 s

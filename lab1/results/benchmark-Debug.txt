@@ -1,0 +1,18 @@
+RUN 1 (Debug)
+10! x 10000000 per function; logical CPUs=16
+1.2 Single: clock=0.048000 s; wall=0.047904 s
+1.3 Sequential x2: clock=0.100000 s; wall=0.099616 s
+1.3 Parallel x2: clock=0.049000 s; wall=0.049125 s
+Checksums: 36288000000000 36288000000000
+RUN 2 (Debug)
+10! x 10000000 per function; logical CPUs=16
+1.2 Single: clock=0.048000 s; wall=0.047666 s
+1.3 Sequential x2: clock=0.099000 s; wall=0.098964 s
+1.3 Parallel x2: clock=0.050000 s; wall=0.049964 s
+Checksums: 36288000000000 36288000000000
+RUN 3 (Debug)
+10! x 10000000 per function; logical CPUs=16
+1.2 Single: clock=0.047000 s; wall=0.047356 s
+1.3 Sequential x2: clock=0.097000 s; wall=0.096664 s
+1.3 Parallel x2: clock=0.049000 s; wall=0.049230 s
+Checksums: 36288000000000 36288000000000
