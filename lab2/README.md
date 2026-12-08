@@ -9,7 +9,7 @@ cmake --build build --config Debug
 cmake --build build --config Release
 ```
 
-Для сравнения запустите обе программы несколько раз:
+Запусти каждый вариант несколько раз и сравни, как выводятся строки с мьютексом и без него.
 
 ```powershell
 .\build\Debug\lab2.exe
