@@ -1,0 +1,8 @@
+> lab1_original_loop.exe (Debug)
+4
+3
+2
+1
+0
+MSVC include/xstring(2256) : Assertion failed: string subscript out of range
+Exit code: 0xC0000409

@@ -1,0 +1,7 @@
+> lab1_original_loop.exe (Release)
+4
+3
+2
+1
+0
+Exit code: 0xC0000005

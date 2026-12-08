@@ -1,0 +1,23 @@
+RUN 1 (Release)
+10! = 3628800, 10000000 calls per run
+1.2 One call: 0.026 s
+1.3 Sequential: 0.047 s
+1.3 Two threads: 0.024 s
+Checksums: 36288000000000 36288000000000
+Whole process: 0.134 s
+
+RUN 2 (Release)
+10! = 3628800, 10000000 calls per run
+1.2 One call: 0.026 s
+1.3 Sequential: 0.043 s
+1.3 Two threads: 0.026 s
+Checksums: 36288000000000 36288000000000
+Whole process: 0.102 s
+
+RUN 3 (Release)
+10! = 3628800, 10000000 calls per run
+1.2 One call: 0.031 s
+1.3 Sequential: 0.046 s
+1.3 Two threads: 0.024 s
+Checksums: 36288000000000 36288000000000
+Whole process: 0.111 s
