@@ -1,14 +1,18 @@
-# Лабораторная работа №3
+# Лабораторная работа №3. 100 и 1 монета
 
-Сборка и запуск из папки проекта в PowerShell:
+Отчёт и снимки запусков в `report.docx`, журналы запусков в папке `results/`.
+
+Выполнить в терминале VS Code (PowerShell) из папки `lab3`:
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Debug
 cmake --build build --config Release
-./build/Debug/lab3.exe
-./build/Release/lab3.exe
 ```
 
-Программа печатает каждый ход и итог для 0, 1, 2, 5, 100 и 101 монеты.
-Снимки запусков в терминале VS Code находятся в отчёте report.docx. Полный вывод сохранён в папке results.
+Запустить программу в Debug и Release. В каждом запуске программа выводит ходы Боба и Тома и итог для 0, 1, 2, 5, 100 и 101 монеты.
+
+```powershell
+.\build\Debug\lab3.exe
+.\build\Release\lab3.exe
+```
