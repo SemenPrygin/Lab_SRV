@@ -16,32 +16,42 @@ int eaten[3];
 bool waiting_to_eat[3];
 int gluttony;
 int efficiency_factor;
-int rounds;
 Result result;
+double seconds;
+
+void serve() {
+    for (int i = 0; i < 3; ++i) {
+        dishes[i] += efficiency_factor / 3;
+        waiting_to_eat[i] = eaten[i] <= 10000;
+    }
+}
 
 void cook() {
-    const auto end = Clock::now() + 5s;
-    while (true) {
-        m.lock();
+    Clock::time_point start;
+    {
+        std::lock_guard<std::mutex> lock(m);
+        start = Clock::now();
+        serve();
+    }
 
-        if (result == running && Clock::now() >= end) {
-            result = resigned;
-        }
+    while (true) {
+        std::this_thread::sleep_for(1ms);
+        std::lock_guard<std::mutex> lock(m);
         if (result != running) {
-            m.unlock();
             break;
         }
-
-        if (!waiting_to_eat[0] && !waiting_to_eat[1] && !waiting_to_eat[2]) {
-            for (int i = 0; i < 3; ++i) {
-                dishes[i] += efficiency_factor / 3;
-                waiting_to_eat[i] = eaten[i] <= 10000;
-            }
-            ++rounds;
+        if (waiting_to_eat[0] || waiting_to_eat[1] || waiting_to_eat[2]) {
+            continue;
         }
 
-        m.unlock();
-        std::this_thread::sleep_for(1ms);
+        // Finish the current round before deciding whether to start another.
+        const auto elapsed = Clock::now() - start;
+        if (elapsed >= 5s) {
+            seconds = std::chrono::duration<double>(elapsed).count();
+            result = resigned;
+            break;
+        }
+        serve();
     }
 }
 
@@ -75,7 +85,7 @@ void eat(int id) {
 void run(int portion, int production) {
     gluttony = portion;
     efficiency_factor = production;
-    rounds = 0;
+    seconds = 0;
     result = running;
 
     for (int i = 0; i < 3; ++i) {
@@ -84,7 +94,6 @@ void run(int portion, int production) {
         waiting_to_eat[i] = false;
     }
 
-    auto start = Clock::now();
     std::thread first(eat, 0);
     std::thread second(eat, 1);
     std::thread third(eat, 2);
@@ -93,7 +102,6 @@ void run(int portion, int production) {
     second.join();
     third.join();
     worker.join();
-    double seconds = std::chrono::duration<double>(Clock::now() - start).count();
 
     std::cout << "gluttony=" << gluttony << ", efficiency_factor=" << efficiency_factor << '\n';
     if (result == fired) {
@@ -102,13 +110,9 @@ void run(int portion, int production) {
         std::cout << "Кук не получил зарплату.\n";
     } else {
         std::cout << "Кук уволился сам!\n";
+        std::cout << "Время: " << seconds << " с\n";
     }
 
-    std::cout << "rounds=" << rounds << ", seconds=" << seconds << '\n';
-    for (int i = 0; i < 3; ++i) {
-        std::cout << "Diner " << i + 1 << ": dish=" << dishes[i]
-                  << " eaten=" << eaten[i] << '\n';
-    }
     std::cout << '\n';
 }
 
