@@ -1,0 +1,21 @@
+gluttony=3001, efficiency_factor=3
+Кука уволили
+rounds=1, seconds=0.029
+Diner 1: dish=3001 eaten=0
+Diner 2: dish=0 eaten=3001
+Diner 3: dish=3001 eaten=0
+
+gluttony=10001, efficiency_factor=30003
+Кук не получил зарплату.
+rounds=1, seconds=0.015
+Diner 1: dish=3000 eaten=10001
+Diner 2: dish=3000 eaten=10001
+Diner 3: dish=3000 eaten=10001
+
+gluttony=1, efficiency_factor=3
+Кук уволился сам!
+rounds=529, seconds=5.010
+Diner 1: dish=3000 eaten=529
+Diner 2: dish=3000 eaten=529
+Diner 3: dish=3000 eaten=529
+

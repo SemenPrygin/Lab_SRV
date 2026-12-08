@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.20)
+project(Lab4 LANGUAGES CXX)
+
+find_package(Threads REQUIRED)
+add_executable(lab4 main.cpp)
+target_compile_features(lab4 PRIVATE cxx_std_17)
+target_link_libraries(lab4 PRIVATE Threads::Threads)
+if(MSVC)
+    target_compile_options(lab4 PRIVATE /utf-8 /W4)
+endif()
