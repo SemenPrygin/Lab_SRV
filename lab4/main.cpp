@@ -21,32 +21,31 @@ double seconds;
 
 void serve() {
     for (int i = 0; i < 3; ++i) {
-        dishes[i] += efficiency_factor / 3;
-        waiting_to_eat[i] = eaten[i] <= 10000;
+        dishes[i] += efficiency_factor / 3;//делим добавку на троих
+        waiting_to_eat[i] = eaten[i] <= 10000;//отмечаем активных участников
     }
 }
 
 void cook() {
     Clock::time_point start;
     {
-        std::lock_guard<std::mutex> lock(m);
+        std::lock_guard<std::mutex> lock(m);//защищаем общий раунд
         start = Clock::now();
         serve();
     }
 
     while (true) {
-        std::this_thread::sleep_for(1ms);
+        std::this_thread::sleep_for(1ms);//пауза между проверками
         std::lock_guard<std::mutex> lock(m);
         if (result != running) {
             break;
         }
-        if (waiting_to_eat[0] || waiting_to_eat[1] || waiting_to_eat[2]) {
+        if (waiting_to_eat[0] || waiting_to_eat[1] || waiting_to_eat[2]) {//ждём окончания текущего раунда
             continue;
         }
 
-        // Finish the current round before deciding whether to start another.
         const auto elapsed = Clock::now() - start;
-        if (elapsed >= 5s) {
+        if (elapsed >= 5s) {//проверяем время после раунда
             seconds = std::chrono::duration<double>(elapsed).count();
             result = resigned;
             break;
@@ -59,26 +58,26 @@ void eat(int id) {
     while (true) {
         m.lock();
 
-        if (result != running || eaten[id] > 10000) {
+        if (result != running || eaten[id] > 10000) {//выход по исходу или лимиту
             m.unlock();
             break;
         }
 
         if (waiting_to_eat[id]) {
-            int amount = std::min(gluttony, dishes[id]);
+            int amount = std::min(gluttony, dishes[id]);//не берём больше остатка
             dishes[id] -= amount;
             eaten[id] += amount;
-            waiting_to_eat[id] = false;
+            waiting_to_eat[id] = false;//ход участника завершён
 
             if (dishes[id] == 0) {
                 result = fired;
-            } else if (eaten[0] > 10000 && eaten[1] > 10000 && eaten[2] > 10000) {
+            } else if (eaten[0] > 10000 && eaten[1] > 10000 && eaten[2] > 10000) {//все трое превысили лимит
                 result = unpaid;
             }
         }
 
         m.unlock();
-        std::this_thread::yield();
+        std::this_thread::yield();//даём ход другим потокам
     }
 }
 
