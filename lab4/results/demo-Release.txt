@@ -1,9 +1,0 @@
-gluttony=3001, efficiency_factor=3
-Кука уволили
-
-gluttony=10001, efficiency_factor=30003
-Кук не получил зарплату.
-
-gluttony=1, efficiency_factor=3
-Кук уволился сам!
-Время: 5.005 с
