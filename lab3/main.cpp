@@ -13,15 +13,15 @@ void coin_sharing(std::string name, int& thief_coins, int& companion_coins) {
     const bool bob = name == "Bob";
 
     while (true) {
-        m.lock();
+        m.lock();//защищаем общий счёт
 
-        if (coins == 0 || (coins == 1 && Bob_coins == Tom_coins)) {
+        if (coins == 0 || (coins == 1 && Bob_coins == Tom_coins)) {//при равных долях последнюю монету не делим
             m.unlock();
             break;
         }
 
-        bool my_turn = bob ? thief_coins == companion_coins
-                           : thief_coins < companion_coins;
+        bool my_turn = bob ? thief_coins == companion_coins//при равенстве ходит Боб
+                           : thief_coins < companion_coins;//том догоняет Боба
         if (my_turn) {
             --coins;
             ++thief_coins;
@@ -30,7 +30,7 @@ void coin_sharing(std::string name, int& thief_coins, int& companion_coins) {
         }
 
         m.unlock();
-        std::this_thread::yield();
+        std::this_thread::yield();//уступаем выполнение другому потоку
     }
 }
 
@@ -43,12 +43,12 @@ int main() {
         Tom_coins = 0;
         std::cout << "\nSTART " << initial << '\n';
 
-        std::thread bob(coin_sharing, "Bob", std::ref(Bob_coins), std::ref(Tom_coins));
+        std::thread bob(coin_sharing, "Bob", std::ref(Bob_coins), std::ref(Tom_coins));//передаём счётчики по ссылке
         std::thread tom(coin_sharing, "Tom", std::ref(Tom_coins), std::ref(Bob_coins));
         bob.join();
         tom.join();
 
-        int dead_coins = coins;
+        int dead_coins = coins;//остаток после дележа
         coins = 0;
         std::cout << "RESULT initial=" << initial << " Bob=" << Bob_coins
                   << " Tom=" << Tom_coins << " dead=" << dead_coins
