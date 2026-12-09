@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(Lab6 LANGUAGES CXX)
+add_executable(lab6 main.cpp)
+target_compile_features(lab6 PRIVATE cxx_std_20)
+if(MSVC)
+  target_compile_options(lab6 PRIVATE /W4 /utf-8)
+endif()
