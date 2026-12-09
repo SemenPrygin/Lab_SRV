@@ -6,5 +6,5 @@ gluttony=10001, efficiency_factor=30003
 
 gluttony=1, efficiency_factor=3
 Кук уволился сам!
-Время: 5.010 с
+Время: 5.001 с
 
