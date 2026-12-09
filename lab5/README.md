@@ -8,15 +8,13 @@
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Debug
-cmake --build build --config Release
 ```
 
-Запустить обе сборки:
+Запустить программу:
 
 ```powershell
 chcp 65001
 .\build\Debug\lab5.exe
-.\build\Release\lab5.exe
 ```
 
 В каждом запуске проверить три исхода: увольнение, потерю зарплаты
