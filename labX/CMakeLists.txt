@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.21)
+project(LabX LANGUAGES CXX)
+
+find_package(Threads REQUIRED)
+add_executable(labX main.cpp)
+target_compile_features(labX PRIVATE cxx_std_20)
+target_link_libraries(labX PRIVATE Threads::Threads Psapi)
+if(MSVC)
+    target_compile_options(labX PRIVATE /utf-8 /W4)
+endif()
